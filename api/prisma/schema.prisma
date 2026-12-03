@@ -42,6 +42,7 @@ model Book {
   isbn        String   @unique
   description String?
   publishedAt DateTime?
+  totalCopies Int @default(1)
   genreId     Int
   genre       Genre    @relation(fields: [genreId], references: [id])
   createdAt   DateTime @default(now())
