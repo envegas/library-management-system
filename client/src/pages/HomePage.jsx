@@ -1,5 +1,7 @@
+
 import { useCallback, useState } from 'react'
 
+import Navbar from '../components/Navbar'
 import BookGrid from '../components/BookGrid'
 import SearchBar from '../components/SearchBar'
 import GenreFilter from '../components/GenreFilter'
@@ -13,21 +15,25 @@ function HomePage() {
   }, [])
 
   return (
-    <main className="home-page">
-      <h1>Library Catalog</h1>
+    <>
+      <Navbar />
 
-      <SearchBar onSearch={handleSearch} />
+      <main className="home-page">
+        <h1>Library Catalog</h1>
 
-      <GenreFilter
-        selectedGenre={selectedGenre}
-        onGenreChange={setSelectedGenre}
-      />
+        <SearchBar onSearch={handleSearch} />
 
-      <BookGrid
-        genreId={selectedGenre}
-        search={search}
-      />
-    </main>
+        <GenreFilter
+          selectedGenre={selectedGenre}
+          onGenreChange={setSelectedGenre}
+        />
+
+        <BookGrid
+          genreId={selectedGenre}
+          search={search}
+        />
+      </main>
+    </>
   )
 }
 
